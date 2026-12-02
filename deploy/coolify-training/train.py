@@ -89,8 +89,8 @@ def main():
     split = prepare_data(root, checksum, os.environ.get("DATASET_URL", ""))
     run_dir = root / "runs" / os.environ["TRAINING_RUN_ID"]
     identity = {"dataset": checksum, "split": split, "source": digest("/opt/source.sha256"), "batch_size": batch_size,
-                "gpu": torch.cuda.get_device_name(), "torch": str(torch.__version__)}
-    shutil.copyfile("/opt/packages.txt", run_dir / "packages.txt")
+                "gpu": torch.cuda.get_device_name(), "torch": str(torch.__version__),
+                "packages": Path("/opt/packages.txt").read_text()}
     run_training(split, run_dir, identity, batch_size)
 
 

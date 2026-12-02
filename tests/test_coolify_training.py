@@ -1,7 +1,10 @@
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
+import shutil
+import subprocess
 import tarfile
 import tempfile
 import unittest
@@ -17,6 +20,18 @@ SPEC.loader.exec_module(TRAINING)
 
 
 class CoolifyTrainingTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("docker"), "Docker Compose CLI is not installed")
+    def test_compose_build_does_not_require_runtime_dataset_settings(self):
+        environment = os.environ.copy()
+        environment.pop("DATASET_SHA256", None)
+        environment.pop("DATASET_URL", None)
+        result = subprocess.run(["docker", "compose", "-f", str(ROOT / "compose.training.yaml"),
+                                 "config", "--format", "json"], env=environment, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        settings = json.loads(result.stdout)["services"]["trainer"]["environment"]
+        self.assertEqual(settings["DATASET_SHA256"], "")
+        self.assertEqual(settings["DATASET_URL"], "")
+
     def make_bundle(self, root):
         split = {}
         for group in ("train", "validation", "test"):
@@ -68,6 +83,8 @@ class CoolifyTrainingTests(unittest.TestCase):
             self.assertEqual(Path(split["validation"][0]).read_bytes(), b"validation")
             with self.assertRaisesRegex(ValueError, "HTTPS"):
                 TRAINING.prepare_data(root, "0" * 64, "http://storage.example/recordings")
+            with self.assertRaisesRegex(ValueError, "DATASET_SHA256"):
+                TRAINING.prepare_data(root, "", "")
 
     def test_duplicate_recording_contents_are_rejected(self):
         with tempfile.TemporaryDirectory() as directory:

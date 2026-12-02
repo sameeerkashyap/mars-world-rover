@@ -135,7 +135,6 @@ Outputs remain on the persistent volume:
   cache/features/                 reusable frozen encoder features
   runs/<TRAINING_RUN_ID>/
     run.json                     data, source, packages, GPU, batch identity
-    packages.txt                 installed package versions
     console.log                  persistent process output
     baseline/<timestamp>/        fitted goal-motion model
     training/
@@ -174,8 +173,9 @@ rtk docker compose -f compose.training.yaml config --quiet
 rtk docker build --platform linux/amd64 -f deploy/coolify-training/Dockerfile -t mars-rover-training .
 ```
 
-Compose validation requires `DATASET_SHA256` in the environment. The small
-training test substitutes a deterministic encoder and runs the real predictor,
+The image builds without dataset settings. Training requires the checksum and
+either a download URL or a preloaded archive. The small training test substitutes
+a deterministic encoder and runs the real predictor,
 optimizer, checkpoint, evaluation, and resume path on CPU. GPU startup and actual
 quality still need validation on the target server.
 
