@@ -68,16 +68,25 @@ required. Neither method needs cluster credentials inside the training image.
 
 1. Open your lab Coolify dashboard. Create a unique project, such as
    `mars-world-rover-<your-name>`.
-2. Add an application from `sameeerkashyap/mars-world-rover`. Select the branch
-   with this setup. Select **Docker Compose** as the build pack.
+2. Select **+ New > Public Repository** and enter
+   `https://github.com/sameeerkashyap/mars-world-rover`. Select branch
+   `feat/coolify-gpu-training` until this change is merged into `main`.
+   Select **Docker Compose** as the build pack (called **Compose** under
+   **General > Build pipeline > Build strategy** in newer versions).
 3. Set **Base Directory** to `/` and **Docker Compose Location** to
    `/compose.training.yaml`. Keep the build context at the repository root.
 4. Set the environment values below. Store the private URL in Coolify, outside
-   the repository. Use the GPU device ID assigned by the lab admin.
+   the repository. Set its **Build time** scope to **Not available during build**
+   and its **Runtime** scope to **Available in the container**. Use the GPU device
+   ID assigned by the lab admin.
 5. Disable automatic deployments and preview deployments for this application.
    Leave domains and port mappings empty. This is a batch workload.
 6. Confirm that Persistent Storage lists `training-data` mounted at `/data`.
    Keep the same application and volume for later runs. Select **Deploy**.
+
+Coolify hides **Advanced > GPU** for Docker Compose applications. GPU access is
+already defined in this repository's Compose file. Leave custom build and start
+commands empty. Use the normal Docker build cache.
 
 | Variable | Value |
 | --- | --- |
