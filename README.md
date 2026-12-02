@@ -79,6 +79,12 @@ before retrying. The deploy script protects an existing job from replacement.
 For the rover simulator and the local CPU prototype, see
 [getting started](docs/getting-started.md).
 
+For one-GPU training from GitHub on Coolify, use
+[`compose.training.yaml`](compose.training.yaml) and the
+[RTX 5080 training guide](deploy/coolify-training/README.md). It copies the existing
+Nautilus recording split, preserves checkpoints on a volume, and checks model
+quality before reporting success.
+
 ## Project map
 
 ```text
