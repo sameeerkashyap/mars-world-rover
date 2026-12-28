@@ -1,0 +1,34 @@
+services:
+  trainer:
+    build:
+      context: .
+      dockerfile: deploy/coolify-training/Dockerfile
+    platform: linux/amd64
+    init: true
+    restart: "no"
+    shm_size: 2gb
+    cpus: 4
+    mem_limit: 16g
+    environment:
+      TRAINING_RUN_ID: ${TRAINING_RUN_ID:-rover-5080-001}
+      DATASET_URL: ${DATASET_URL:-}
+      DATASET_SHA256: ${DATASET_SHA256:-}
+      BATCH_SIZE: ${BATCH_SIZE:-32}
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    volumes:
+      - training-data:/data
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${GPU_DEVICE_ID:-0}"]
+              capabilities: [gpu]
+    logging:
+      driver: json-file
+      options:
+        max-size: 20m
+        max-file: "3"
+
+volumes:
+  training-data:
