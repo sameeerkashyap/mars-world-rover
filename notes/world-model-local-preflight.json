@@ -1,0 +1,92 @@
+{
+  "arms": [
+    {
+      "architecture": "dino",
+      "seed": 0,
+      "best_epoch": 5,
+      "epochs": 5,
+      "stop_reason": "epoch_limit",
+      "validation": {
+        "model": [
+          1.8740851879119873,
+          4.021849632263184
+        ],
+        "copy": [
+          1.0228908061981201,
+          2.2840611934661865
+        ],
+        "transport": [
+          0.8924466371536255,
+          1.6642433404922485
+        ],
+        "shuffled": [
+          1.873561143875122,
+          4.0217366218566895
+        ],
+        "selection_score": 2.258282216152401,
+        "gain_over_transport": [
+          -1.0999408927005492,
+          -1.4166235396042528
+        ],
+        "action_shuffle_increase": [
+          -0.0002796265827430533,
+          -2.8099112803103843e-05
+        ]
+      },
+      "candidate_gate": false
+    },
+    {
+      "architecture": "adaln",
+      "seed": 0,
+      "best_epoch": 5,
+      "epochs": 5,
+      "stop_reason": "epoch_limit",
+      "validation": {
+        "model": [
+          2.900665760040283,
+          2.9609155654907227
+        ],
+        "copy": [
+          1.0228908061981201,
+          2.2840611934661865
+        ],
+        "transport": [
+          0.8924466371536255,
+          1.6642433404922485
+        ],
+        "shuffled": [
+          2.9011340141296387,
+          2.96765398979187
+        ],
+        "selection_score": 2.5146880990159386,
+        "gain_over_transport": [
+          -2.2502400023509344,
+          -0.7791361956809426
+        ],
+        "action_shuffle_increase": [
+          0.00016142986751743749,
+          0.0022757907654251675
+        ]
+      },
+      "candidate_gate": false
+    }
+  ],
+  "scope": "Development-only offline pilot. No reserved test data or navigation promotion.",
+  "purpose": "Five-epoch CPU preflight of real-recording plumbing, not model selection",
+  "fit_checks": {
+    "dino-seed-0": {
+      "windows": 32,
+      "updates": 100,
+      "initial_loss": 1.1904444694519043,
+      "final_loss": 0.21257394552230835,
+      "passed": true
+    },
+    "adaln-seed-0": {
+      "windows": 32,
+      "updates": 100,
+      "initial_loss": 1.1025234460830688,
+      "final_loss": 0.23975639045238495,
+      "passed": true
+    }
+  }
+}
